@@ -8,7 +8,7 @@ const Home = () => {
   const [genre, setGenre] = useState("")
   const [editingId, setEditingId] = useState(null)
 
-const token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMTFiMWJiYzAzZGYxOTVkOWEzNGViMCIsIm5hbWUiOiJwZXBlIiwiZW1haWwiOiJwZXBpdG9AZ21haWwuY29tIiwiaWF0IjoxNzk2MzM1MjczLCJleHAiOjE3OTYzMzg4NzN9.CSYr10Gl9003eJnEmyigteqNhzNunacgCuG87w6zS1Y"
+const token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMTFiMWJiYzAzZGYxOTVkOWEzNGViMCIsIm5hbWUiOiJwZXBlIiwiZW1haWwiOiJwZXBpdG9AZ21haWwuY29tIiwiaWF0IjoxNzk2MzM5ODkyLCJleHAiOjE3OTYzNDM0OTJ9.3-7yQ0nLJxAEkvBs8oGIDKslt1m14xkl43KbNNSAMxM"
 
   const fetchFilms = async () => {
     const response = await fetch("https://api-utn-films-zwr2.onrender.com/films", {
