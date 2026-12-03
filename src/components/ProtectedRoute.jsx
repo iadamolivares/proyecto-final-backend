@@ -1,17 +1,17 @@
-import { useState } from "react"
+import { useContext } from "react"
 import { Navigate, useLocation } from "react-router-dom"
+import { AuthContext } from "../context/AuthContext";
 
 const ProtectedRoute = ({ children }) => {
-  const [user, setUser] = useState(true)
-  const path = useLocation().pathname;
+    const path = useLocation().pathname;
+    
+    const {token} = useContext(AuthContext)
 
-  console.log(user && path === "/login")
-
-  if (user && path === "/login") {
+  if (token && path === "/login") {
     return <Navigate to="/" replace />
   }
 
-  if (!user && path === "/") {
+  if (!token && path === "/") {
     return <Navigate to="/login" replace />
   }
 

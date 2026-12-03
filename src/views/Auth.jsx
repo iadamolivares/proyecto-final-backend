@@ -1,5 +1,6 @@
-import { useState } from "react"
+import { useContext, useState } from "react"
 import { useNavigate } from "react-router-dom"
+import { AuthContext } from "../context/AuthContext"
 
 const Auth = () => {
   const [name, setName] = useState("")
@@ -7,6 +8,8 @@ const Auth = () => {
   const [password, setPassword] = useState("")
   const [mode, setMode] = useState("login")
   const [showPassword, setShowPassword] = useState(false)
+
+  const {loginUser} = useContext(AuthContext)
 
   const navigate = useNavigate()
 
@@ -31,15 +34,22 @@ const Auth = () => {
         : JSON.stringify({ email, password })
     })
 
-    if (response.ok && mode === "login") {
-      // redirigir al usuario al home
-      navigate("/")
-      const info = await response.json()
-      console.log(info.data)
+    if(!response.ok) {
+      alert("Ocurrió un error")
+      return
     }
 
-    if (response.ok && mode === "register") {
+    const info = await response.json()
+
+    if (mode === "login") {
+      // redirigir al usuario al home
+      loginUser(info.data.token)
+      navigate("/")
+    }
+
+    if (mode === "register") {
       alert("Registrado con éxito :)")
+      setMode("login")
     }
 
     setName("")
@@ -49,7 +59,7 @@ const Auth = () => {
 
   return (
     <main>
-      <h1>Bienvenido, inicia sesión</h1>
+      <h1>{mode ==="login" ? "Bienvenido, inicia sesión" : "Registrate" }</h1>
       <form onSubmit={handleSubmit}>
         {
           mode === "register" && <input
@@ -75,7 +85,8 @@ const Auth = () => {
         </div>
         {
           <button
-            type="submit" >
+            type="submit" 
+            disabled={!email || !password}>
             {
               mode === "register" ? "Registrate" : "Iniciar sesión"
             }
