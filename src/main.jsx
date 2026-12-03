@@ -1,10 +1,10 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import Home from './Home.jsx'
-import "./styles/index.css"
+import { RouterApp } from './router/RouterApp.jsx'
+import "./index.css"
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <Home />
+    <RouterApp />
   </StrictMode>,
 )
