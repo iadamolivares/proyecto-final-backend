@@ -14,7 +14,7 @@ function Home() {
         method: "GET",
         headers: {
           authorization:
-            "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMTEwM2Y5M2I2MzhlOTVhYTZkNGMxOCIsIm5hbWUiOiJOYWNobyIsImVtYWlsIjoibmFjaG9vQGdtYWlsLmNvbSIsImlhdCI6MTc5NjI4MDc3MiwiZXhwIjoxNzk2Mjg0MzcyfQ.okCyeyVDqB5O_NXOAl3Q6G8_nJw9x9qRC1KVru1E2L4",
+            "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMTE3OWU5Mzg2ODRiZDQ0ZWQwMDE3MiIsIm5hbWUiOiJOYWNobyIsImVtYWlsIjoiaWduYWNpb0BnbWFpbC5jb20iLCJpYXQiOjE3OTYzMTE2OTAsImV4cCI6MTc5NjMxNTI5MH0._TobfUDAEjny4mmMvNg6Nr43RIJi7dMqFWsMoSsWXlo",
         },
       },
     );
@@ -29,25 +29,36 @@ function Home() {
   }, []);
 
   const handleSubmit = async (e) => {
- try {
-     e.preventDefault();
-    const newFilm = { title, year, genre }
-    
-    const response =await fetch("https://api-utn-films-zwr2.onrender.com/films", { 
-      method: "POST",
-    headers: {
-      authorization: "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMTEwM2Y5M2I2MzhlOTVhYTZkNGMxOCIsIm5hbWUiOiJOYWNobyIsImVtYWlsIjoibmFjaG9vQGdtYWlsLmNvbSIsImlhdCI6MTc5NjI4MDc3MiwiZXhwIjoxNzk2Mjg0MzcyfQ.okCyeyVDqB5O_NXOAl3Q6G8_nJw9x9qRC1KVru1E2L4",
-    "content-type":"application/json",
-    body: JSON.stringify(newFilm)
-    }})
-    if(response.ok) {
-      const info = await response.json()
-      setFilms([...films,info.data])
+    try {
+      e.preventDefault();
+
+      const newFilm = { title, year, genre };
+
+      const response = await fetch(
+        "https://api-utn-films-zwr2.onrender.com/films",
+        {
+          method: "POST",
+          headers: {
+            authorization:
+              "Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMTEwM2Y5M2I2MzhlOTVhYTZkNGMxOCIsIm5hbWUiOiJOYWNobyIsImVtYWlsIjoibmFjaG9vQGdtYWlsLmNvbSIsImlhdCI6MTc5NjI4MDc3MiwiZXhwIjoxNzk2Mjg0MzcyfQ.okCyeyVDqB5O_NXOAl3Q6G8_nJw9x9qRC1KVru1E2L4",
+            "content-type": "application/json",
+          },
+          body: JSON.stringify(newFilm),
+        },
+      );
+      if (response.ok) {
+        const info = await response.json();
+        console.log(info.data)
+        setFilms([...films, info.data]);
+
+        setTitle("")
+        setYear(0)
+        setGenre("")
+      }
+    } catch (error) {
+      console.log(error)
     }
- } catch (error) {
-  
- }
-}
+  };
   return (
     <>
       <main id="home">
@@ -60,13 +71,15 @@ function Home() {
               placeholder="nombre de la pelicula"
               onChange={(e) => setTitle(e.target.value)}
             />
-            <input type="number" 
-            placeholder="año de estreno"
-            onChange={(e) => setYear(e.target.value)} 
+            <input
+              type="number"
+              placeholder="año de estreno"
+              onChange={(e) => setYear(e.target.value)}
             />
-            <input type="text" 
-            placeholder="genero" 
-            onChange={(e) => setGenre(e.target.value)}
+            <input
+              type="text"
+              placeholder="genero"
+              onChange={(e) => setGenre(e.target.value)}
             />
             <button>Agregar pelicula</button>
           </form>
@@ -78,6 +91,7 @@ function Home() {
                 <h2>{film.title}</h2>
                 <h3>Año de estreno: {film.year}</h3>
                 <p>Genero: {film.genre}</p>
+                <button>Borrar</button>
               </div>
             );
           })}
