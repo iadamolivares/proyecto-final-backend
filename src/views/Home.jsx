@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react"
 import "../styles/Home.css"
 import { AuthContext } from "../context/AuthContext"
+import { useContext } from "react"
 
 const Home = () => {
   const [films, setFilms] = useState([])
