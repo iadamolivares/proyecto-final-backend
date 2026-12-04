@@ -88,6 +88,7 @@ header button:hover {
     font-size: 14px;
     outline: none;
     transition: border-color 0.2s;
+
 }
 
 #form form input:focus {
@@ -146,6 +147,11 @@ header button:hover {
     font-weight: 600;
     cursor: pointer;
     transition: background-color 0.2s ease;
+}
+
+#home .div-btn {
+  display: flex;
+gap: 10px;
 }
 
 #home .btn-update {

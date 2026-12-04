@@ -148,6 +148,7 @@ const token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMTFiMWJiYzAzZGYx
                   <h2>{film.title}</h2>
                   <h3>Año de estreno: {film.year}</h3>
                   <p>Genero: {film.genre}</p>
+                  <div className="div-btn">
                   <button
                     className="btn-update"
                     onClick={() => handleUpdateFilm(film)}>
@@ -158,6 +159,7 @@ const token = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMTFiMWJiYzAzZGYx
                     onClick={() => handleDeleteFilm(film._id)}>
                     Borrar
                   </button>
+                  </div>
                 </div>
               )
             })}
