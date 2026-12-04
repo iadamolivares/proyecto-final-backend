@@ -1,16 +1,35 @@
-# React + Vite
+# Proyecto Final — Catálogo de Películas  
+  
+Aplicación web en **React + Vite** que funciona como catálogo personal de películas.  
+Permite registrarse, iniciar sesión y gestionar películas (crear, listar, actualizar  
+y borrar) consumiendo una API.  
+  
+## Tecnologías  
+  
+- React 19 + React DOM  
+- React Router DOM 7 (rutas protegidas)  
+- Vite 8 (build tool y dev server)  
+- ESLint (flat config)  
+- Context API para autenticación (token JWT en `localStorage`) 
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+## Estructura del proyecto
 
-Currently, two official plugins are available:
+src/  
+├── main.jsx                  # Bootstrap: StrictMode + AuthProvider + RouterApp  
+├── context/AuthContext.jsx   # Token JWT global (localStorage)  
+├── router/RouterApp.jsx      # Rutas: / (Home), /login (Auth), 404  
+├── components/  
+│   ├── Header.jsx            # Navegación condicional + logout  
+│   └── ProtectedRoute.jsx    # Guardia de rutas según token  
+├── views/  
+│   ├── Auth.jsx              # Login / Registro  
+│   └── Home.jsx              # CRUD de películas  
+└── styles/Home.css           # Grid responsivo de tarjetas  
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Proyecto
 
-## React Compiler
+El proyecto es completamente utilizable en esta ruta : https://proyecto-final-backend-alpha-pink.vercel.app 
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the ESLint configuration
-
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- Hosteado con Vercel.
+- Backend con Render.
+- Base de Datos en MongoDB Atlas.
